@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Naldo Grafic Draw - Studio DTF & Halftone</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-ng">NG</div>
+      <div>
+        <h1>NALDO GRAFIC DRAW</h1>
+        <span class="subtitle">Editor DTF • Semitonos • Máscaras</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <label class="btn btn-primary" for="imageUpload">📂 Cargar Imagen</label>
+      <input type="file" id="imageUpload" accept="image/png, image/jpeg, image/webp" hidden>
+      <button class="btn btn-secondary" id="btnUndo" title="Deshacer">↩ Deshacer</button>
+      <button class="btn btn-secondary" id="btnReset" title="Restaurar original">🔄 Original</button>
+      <button class="btn btn-success" id="btnExport">💾 Exportar PNG</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Panel Izquierdo de Herramientas -->
+    <aside class="sidebar">
+      
+      <!-- 1. Fondo y Color -->
+      <section class="panel-section">
+        <h3>1. Eliminación de Fondo y Color</h3>
+        <div class="control-group">
+          <button class="btn btn-tool btn-full" id="btnAutoBg">🪄 Quitar Fondo (Bordes)</button>
+        </div>
+        <div class="control-group">
+          <button class="btn btn-tool btn-full" id="btnEyedropper">💧 Cuentagotas (Borrar Color)</button>
+          <div class="color-preview-row">
+            <span>Color seleccionado:</span>
+            <input type="color" id="targetColor" value="#000000">
+          </div>
+        </div>
+        <div class="control-group">
+          <label>Tolerancia de color: <span id="tolVal">35</span></label>
+          <input type="range" id="colorTolerance" min="1" max="150" value="35">
+        </div>
+        <button class="btn btn-action btn-full" id="btnRemoveColor">Borrar Color Seleccionado</button>
+      </section>
+
+      <!-- 2. Sección Semitransparencias -->
+      <section class="panel-section">
+        <h3>2. Sección Semitransparencias</h3>
+        <div class="control-group">
+          <label>Ecualizar Umbral Alfa: <span id="alphaThreshVal">128</span></label>
+          <input type="range" id="alphaThreshold" min="1" max="254" value="128">
+          <small class="hint">Todo píxel menor al umbral se vuelve 100% transparente; mayor se vuelve 100% sólido.</small>
+        </div>
+        <button class="btn btn-action btn-full" id="btnKillSemi">Eliminar Semitransparencias</button>
+      </section>
+
+      <!-- 3. Semitonos (Halftone) -->
+      <section class="panel-section">
+        <h3>3. Semitonos (Halftone)</h3>
+        <div class="control-group">
+          <label>Tamaño de trama (mín 1px): <span id="dotSizeVal">3</span> px</label>
+          <input type="range" id="halftoneSize" min="1" max="20" step="1" value="3">
+        </div>
+        <div class="control-group">
+          <label>Forma de punto:</label>
+          <select id="halftoneShape">
+            <option value="circle">Círculo (Redondo)</option>
+            <option value="square">Cuadrado</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label>Contraste / Sensibilidad: <span id="htContrastVal">1.0</span></label>
+          <input type="range" id="halftoneContrast" min="0.5" max="2.5" step="0.1" value="1.0">
+        </div>
+        <button class="btn btn-action btn-full" id="btnApplyHalftone">Aplicar Semitono a Color</button>
+      </section>
+
+      <!-- 4. Máscara de Capas -->
+      <section class="panel-section">
+        <h3>4. Máscara de Capas</h3>
+        <div class="toggle-row">
+          <button class="btn btn-tool" id="btnMaskErase">🖌 Borrar (Máscara)</button>
+          <button class="btn btn-tool" id="btnMaskRestore">🩹 Restaurar</button>
+        </div>
+        <div class="control-group">
+          <label>Tamaño de pincel: <span id="brushSizeVal">20</span> px</label>
+          <input type="range" id="brushSize" min="1" max="150" value="20">
+        </div>
+        <div class="toggle-row">
+          <button class="btn btn-secondary" id="btnToggleMaskOverlay">Ver Máscara</button>
+          <button class="btn btn-secondary" id="btnInvertMask">Invertir</button>
+        </div>
+      </section>
+
+      <!-- 5. Fondo del Lienzo -->
+      <section class="panel-section">
+        <h3>Vista Previa (Fondo)</h3>
+        <div class="bg-swatches">
+          <button class="swatch checker active" data-bg="checker" title="Transparente"></button>
+          <button class="swatch dark" data-bg="#000000" title="Negro"></button>
+          <button class="swatch gray" data-bg="#555555" title="Gris"></button>
+          <button class="swatch light" data-bg="#ffffff" title="Blanco"></button>
+        </div>
+      </section>
+
+    </aside>
+
+    <!-- Área de Trabajo Central -->
+    <section class="canvas-area" id="canvasArea">
+      <div class="canvas-wrapper checker" id="canvasWrapper">
+        <canvas id="mainCanvas"></canvas>
+        <canvas id="overlayCanvas"></canvas>
+      </div>
+      <div class="status-bar">
+        <span id="statusText">Listo. Carga una imagen para comenzar.</span>
+        <span id="dimText">0 x 0 px</span>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
